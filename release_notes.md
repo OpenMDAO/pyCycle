@@ -1,4 +1,20 @@
 ***********************************
+# Release Notes for 4.4.1
+
+Dec 22, 2026
+
+* Fix: decide PsResid's Ps re-seed from the model's vectors. [#126](https://github.com/OpenMDAO/pyCycle/pull/126)
+* Updates to address changes in the recent numpy API. [#130](https://github.com/OpenMDAO/pyCycle/pull/130)
+* Add external atmosphere option to FlightConditions and PR_guess to Nozzle. [#124](https://github.com/OpenMDAO/pyCycle/pull/124)
+* Fix: use .item() in ThermoAdd.compute() for NumPy 2.x + OpenMDAO 3.42 compatibility. [#117](https://github.com/OpenMDAO/pyCycle/pull/117)
+* Fixes two problems in CoolingCalcs, the per-row model behind TurbineCooling. [#123](https://github.com/OpenMDAO/pyCycle/pull/123)
+* Modernized the CI to use OpenmDAO's pixi environments for testing. [#119](https://github.com/OpenMDAO/pyCycle/pull/119)
+* Added a balance viewer. [#115](https://github.com/OpenMDAO/pyCycle/pull/115)
+
+Thank you to [JustinSGray](https://github.com/JustinSGray), [anushka-tahiliani](https://github.com/anushka-tahiliani), [Jhawk414](https://github.com/Jhawk414), and [djangovanderplas](https://github.com/djangovanderplas) for their contributions to this release.
+
+
+***********************************
 # Release Notes for 4.4.0
 
 Oct 16, 2025

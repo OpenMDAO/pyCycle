@@ -36,12 +36,13 @@ jobs:
             COVERAGE: true
 
           # latest versions of openmdao/dymos
-          - NAME: MacOS Baseline
-            OS: macos-latest
-            OPENMDAO_PIXI_ENVIRONMENT: 'py314'
-            OPENMDAO_INSTALL_FROM: 'pypi'
-            OPENMDAO: ''
-            COVERAGE: true
+          # TEMPORARILY DISABLED due to shortage of macos runners on github
+          #- NAME: MacOS Baseline
+            #OS: macos-latest
+            #OPENMDAO_PIXI_ENVIRONMENT: 'py314'
+            #OPENMDAO_INSTALL_FROM: 'pypi'
+            #OPENMDAO: ''
+            #COVERAGE: true
 
           # latest versions of openmdao/dymos
           # Coverage currently has some problems in windows, according to the openmdao workflows.
