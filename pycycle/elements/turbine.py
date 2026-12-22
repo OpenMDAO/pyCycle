@@ -40,7 +40,7 @@ class CorrectedInputsCalc(om.ExplicitComponent):
             outputs['Wp'] = inputs['W_in'] * inputs['Tt']**0.5 / inputs['Pt']
             outputs['Np'] = inputs['Nmech'] * inputs['Tt']**-0.5
         except FloatingPointError:
-            raise AnalysisError('Bad values flow states in {}: T={}  P={}'.format(self.pathname, inputs['Tt'], inputs['Pt']))
+            raise om.AnalysisError('Bad values flow states in {}: T={}  P={}'.format(self.pathname, inputs['Tt'], inputs['Pt']))
 
     def compute_partials(self, inputs, J):
         W_in = inputs['W_in']
