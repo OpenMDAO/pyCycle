@@ -291,9 +291,9 @@ class ChemEq(om.ImplicitComponent):
         # pi = outputs['pi']
 
         if outputs._under_complex_step:
-            dRdy = self._dRdy = self._dRdy.astype(np.complex)
+            dRdy = self._dRdy = self._dRdy.astype(np.complex128)
             if self.use_trace_damping:
-                self.weights = self.weights.astype(np.complex)
+                self.weights = self.weights.astype(np.complex128)
         else:
             dRdy = self._dRdy = self._dRdy.real
             if self.use_trace_damping:

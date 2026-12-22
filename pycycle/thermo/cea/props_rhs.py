@@ -111,8 +111,8 @@ class PropsRHS(ExplicitComponent):
         aij = thermo.aij
 
         if inputs._under_complex_step:
-            self.drhsT_dT = self.drhsT_dT.astype(np.complex)
-            self.drhsT_dn = self.drhsT_dn.astype(np.complex)
+            self.drhsT_dT = self.drhsT_dT.astype(np.complex128)
+            self.drhsT_dn = self.drhsT_dn.astype(np.complex128)
         else:
             self.drhsT_dT = self.drhsT_dT.real
             self.drhsT_dn = self.drhsT_dn.real
