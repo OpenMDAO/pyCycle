@@ -155,7 +155,7 @@ class ChemEq(om.ImplicitComponent):
             self.H0_T = H0_T = thermo.H0(T)
             self.S0_T = S0_T = thermo.S0(T)
         except:
-            raise AnalysisError('Bad Temp')
+            raise om.AnalysisError('Bad Temp')
             # T[:] = 500.
             # self.H0_T = H0_T = thermo.H0(T)
             # self.S0_T = S0_T = thermo.S0(T)
