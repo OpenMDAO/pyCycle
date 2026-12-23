@@ -126,6 +126,166 @@ class BurnerTestCase(unittest.TestCase):
                                                includes=['combustor.*',], excludes=['*.base_thermo.*', '*.mix_fuel.*'])
             assert_check_partials(partial_data, atol=1e-8, rtol=1e-8)
 
+    def test_combustor_eff_and_qdot_cea(self):
+        """Combustion efficiency and wall heat loss reduce exit enthalpy and temperature in CEA."""
+        prob = Problem()
+        model = prob.model = Cycle()
+        model.options['thermo_method'] = 'CEA'
+        model.options['thermo_data'] = species_data.janaf
+
+        model.add_subsystem('flow_start', FlowStart())
+        model.add_subsystem('combustor', Combustor(fuel_type='Jet-A(g)'))
+        model.pyc_connect_flow('flow_start.Fl_O', 'combustor.Fl_I')
+        model.set_input_defaults('combustor.MN', 0.1)
+
+        prob.set_solver_print(level=-1)
+        prob.setup(check=False, force_alloc_complex=True)
+
+        prob.set_val('flow_start.P', 50.0, units='psi')
+        prob.set_val('flow_start.T', 800.0, units='degR')
+        prob.set_val('flow_start.W', 1.0, units='lbm/s')
+        prob.set_val('combustor.Fl_I:FAR', 0.02)
+
+        # Baseline: eff=1.0, Q_dot=0.0
+        prob.run_model()
+        t_ideal = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        h_ideal = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+        w_out_ideal = prob.get_val('combustor.Fl_O:stat:W', units='lbm/s')[0]
+
+        # Non-ideal: eff=0.85, Q_dot=-10 Btu/s
+        prob.set_val('combustor.eff', 0.85)
+        prob.set_val('combustor.Q_dot', -10.0, units='Btu/s')
+        prob.run_model()
+
+        t_real = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        h_real = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+        w_fuel = prob.get_val('combustor.Wfuel', units='lbm/s')[0]
+        w_out = prob.get_val('combustor.Fl_O:stat:W', units='lbm/s')[0]
+        lhv = prob.get_val('combustor.LHV', units='Btu/lbm')[0]
+
+        expected_h = h_ideal + (-10.0 - 0.15 * w_fuel * lhv) / w_out
+        assert_near_equal(h_real, expected_h, 1e-8)
+        assert_near_equal(w_out, w_out_ideal, 1e-10)
+        self.assertLess(t_real, t_ideal - 150.0)
+
+        # Analytic partials check on combustor.e_loss
+        partial_data = prob.check_partials(
+            out_stream=None, method='cs', includes=['combustor.e_loss']
+        )
+        assert_check_partials(partial_data, atol=1e-8, rtol=1e-8)
+
+        # Zero efficiency cancels heat release (unburned temperature near inlet Tt)
+        prob.set_val('combustor.eff', 0.0)
+        prob.set_val('combustor.Q_dot', 0.0, units='Btu/s')
+        prob.run_model()
+        t_unburned = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        self.assertLess(abs(t_unburned - 800.0), 25.0)
+
+    def test_combustor_eff_tabular(self):
+        """Combustion efficiency and heat loss work with TABULAR AIR_JETA_TAB_SPEC."""
+        from pycycle.constants import AIR_JETA_TAB_SPEC
+
+        prob = Problem()
+        model = prob.model = Cycle()
+        model.options['thermo_method'] = 'TABULAR'
+        model.options['thermo_data'] = AIR_JETA_TAB_SPEC
+
+        model.add_subsystem('flow_start', FlowStart())
+        model.add_subsystem('combustor', Combustor(fuel_type='FAR'))
+        model.pyc_connect_flow('flow_start.Fl_O', 'combustor.Fl_I')
+        model.set_input_defaults('combustor.MN', 0.1)
+
+        prob.set_solver_print(level=-1)
+        prob.setup(check=False, force_alloc_complex=True)
+
+        prob.set_val('flow_start.P', 50.0, units='psi')
+        prob.set_val('flow_start.T', 800.0, units='degR')
+        prob.set_val('flow_start.W', 0.66, units='lbm/s')
+        prob.set_val('combustor.Fl_I:FAR', 0.025)
+
+        prob.run_model()
+        t_ideal = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        h_ideal = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+
+        prob.set_val('combustor.eff', 0.88)
+        prob.set_val('combustor.Q_dot', -5.0, units='Btu/s')
+        prob.run_model()
+
+        t_real = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        h_real = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+        w_fuel = prob.get_val('combustor.Wfuel', units='lbm/s')[0]
+        w_out = prob.get_val('combustor.Fl_O:stat:W', units='lbm/s')[0]
+        lhv = prob.get_val('combustor.LHV', units='Btu/lbm')[0]
+
+        expected_h = h_ideal + (-5.0 - 0.12 * w_fuel * lhv) / w_out
+        assert_near_equal(h_real, expected_h, 1e-8)
+        self.assertLess(t_real, t_ideal - 150.0)
+
+        partial_data = prob.check_partials(
+            out_stream=None, method='cs', includes=['combustor.e_loss']
+        )
+        assert_check_partials(partial_data, atol=1e-8, rtol=1e-8)
+
+    def test_combustor_default_lhv_all_fuels(self):
+        """Default LHV auto-scales for non-Jet-A fuels so eff=0 yields near-zero burn."""
+        for fuel_type, far in [('Methane', 0.015), ('H2', 0.006)]:
+            prob = Problem()
+            model = prob.model = Cycle()
+            model.options['thermo_method'] = 'CEA'
+            model.options['thermo_data'] = species_data.janaf
+
+            model.add_subsystem('flow_start', FlowStart())
+            model.add_subsystem('combustor', Combustor(fuel_type=fuel_type))
+            model.pyc_connect_flow('flow_start.Fl_O', 'combustor.Fl_I')
+            model.set_input_defaults('combustor.MN', 0.1)
+
+            prob.set_solver_print(level=-1)
+            prob.setup(check=False)
+
+            prob.set_val('flow_start.P', 50.0, units='psi')
+            prob.set_val('flow_start.T', 800.0, units='degR')
+            prob.set_val('flow_start.W', 1.0, units='lbm/s')
+            prob.set_val('combustor.Fl_I:FAR', far)
+            prob.set_val('combustor.eff', 0.0)
+            prob.run_model()
+
+            t_out = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+            self.assertLess(abs(t_out - 800.0), 30.0, msg=f'Fuel {fuel_type} T_out={t_out}')
+
+    def test_combustor_fuel_h_promoted(self):
+        """Setting promoted combustor.fuel_h adjusts mixed enthalpy per Issue #46."""
+        prob = Problem()
+        model = prob.model = Cycle()
+        model.options['thermo_method'] = 'CEA'
+        model.options['thermo_data'] = species_data.janaf
+
+        model.add_subsystem('flow_start', FlowStart())
+        model.add_subsystem('combustor', Combustor(fuel_type='Jet-A(g)'))
+        model.pyc_connect_flow('flow_start.Fl_O', 'combustor.Fl_I')
+        model.set_input_defaults('combustor.MN', 0.1)
+
+        prob.set_solver_print(level=-1)
+        prob.setup(check=False)
+
+        prob.set_val('flow_start.P', 50.0, units='psi')
+        prob.set_val('flow_start.T', 800.0, units='degR')
+        prob.set_val('flow_start.W', 1.0, units='lbm/s')
+        prob.set_val('combustor.Fl_I:FAR', 0.02)
+
+        prob.run_model()
+        h0 = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+        t0 = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+
+        prob.set_val('combustor.fuel_h', -750.0, units='Btu/lbm')
+        prob.run_model()
+        h1 = prob.get_val('combustor.Fl_O:tot:h', units='Btu/lbm')[0]
+        t1 = prob.get_val('combustor.Fl_O:tot:T', units='degR')[0]
+        w_fuel = prob.get_val('combustor.Wfuel', units='lbm/s')[0]
+        w_out = prob.get_val('combustor.Fl_O:stat:W', units='lbm/s')[0]
+
+        assert_near_equal(h1, h0 + (-750.0 * w_fuel) / w_out, 1e-8)
+        self.assertLess(t1, t0 - 30.0)
+
 
 if __name__ == "__main__":
     unittest.main()
