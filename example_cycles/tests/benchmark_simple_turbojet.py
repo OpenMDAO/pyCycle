@@ -57,7 +57,7 @@ class SimpleTurbojetTestCase(unittest.TestCase):
             tol = 1e-5
             print()
 
-            reg_data = 147.333
+            reg_data = 147.594664
             ans = prob['DESIGN.inlet.Fl_O:stat:W'][0]
             print('W:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
@@ -67,12 +67,12 @@ class SimpleTurbojetTestCase(unittest.TestCase):
             print('OPR:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 0.01776487
+            reg_data = 0.0177360424
             ans = prob['DESIGN.balance.FAR'][0]
             print('Main FAR:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 3.8591364
+            reg_data = 3.87926096
             ans = prob['DESIGN.balance.turb_PR'][0]
             print('HPT PR:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
@@ -82,32 +82,32 @@ class SimpleTurbojetTestCase(unittest.TestCase):
             print('Fg:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 0.7985165
+            reg_data = 0.798634172
             ans = prob['DESIGN.perf.TSFC'][0]
             print('TSFC:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 1187.7610184
+            reg_data = 1189.94107
             ans = prob['DESIGN.comp.Fl_O:tot:T'][0]
             print('Tt3:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 142.786698
+            reg_data = 142.743654
             ans = prob['OD0.inlet.Fl_O:stat:W'][0]
             print('W:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 12.8588424
+            reg_data = 12.8429289
             ans = prob['OD0.perf.OPR'][0]
             print('OPR:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 0.01676938946
+            reg_data = 0.0168293547
             ans = prob['OD0.balance.FAR'][0]
             print('Main FAR:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 7943.9331210
+            reg_data = 7936.65541
             ans = prob['OD0.balance.Nmech'][0]
             print('HP Nmech:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
@@ -117,12 +117,12 @@ class SimpleTurbojetTestCase(unittest.TestCase):
             print('Fg:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 0.783636794
+            reg_data = 0.786201971
             ans = prob['OD0.perf.TSFC'][0]
             print('TSFC:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)
 
-            reg_data = 1168.067147267
+            reg_data = 1169.70904
             ans = prob['OD0.comp.Fl_O:tot:T'][0]
             print('Tt3:', reg_data, ans)
             assert_near_equal(ans, reg_data, tol)

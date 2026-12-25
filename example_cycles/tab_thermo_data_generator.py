@@ -2,16 +2,21 @@
 Sample script showing how to generate tabular thermodynamic
 data for use with tabular thermodynamics
 
-This scrip generates a pickle file called 'air_jetA.pkl' which is 
-equivalent to the default tabular thermo data in pyCycle. 
+This script generates a pickle file called 'air_jetA.pkl' which is
+equivalent to the default tabular thermo data in pyCycle.
+Every entry is a CEA solution, about 440,000 in all. Use --processes to share them out.
 
 You can generate a custom pickle file, then provide the path to that file 
 as the thermo_spec for tabular therm
 """
 
+import argparse
+import multiprocessing
+import pickle
+import warnings
+
 import numpy as np
 import openmdao.api as om
-import pickle
 
 from pycycle.thermo.thermo import Thermo, ThermoAdd
 from pycycle.constants import CEA_AIR_COMPOSITION, CEA_AIR_FUEL_COMPOSITION, ALLOWED_THERMOS
@@ -83,91 +88,63 @@ class TabThermoGenAirFuel(om.Group):
         self.set_input_defaults('P', val=101325, units='Pa')
 
 
-if __name__ == "__main__":
+FIELD_UNITS = {'h': 'J/kg', 'S': 'J/kg/degK', 'gamma': None, 'Cp': 'J/kg/degK',
+               'Cv': 'J/kg/degK', 'rho': 'kg/m**3', 'R': 'J/kg/degK'}
 
-    # FAR - lower: 0.0,  upper 0.05
-    # P - lower: 0.886280 Pa,  upper: 10132500 Pa
-    # T - lower: 196.650 degK,  upper: 2500 degK
-
-    # FAR_range = [0, 0.03]
-    # P_range = [1e6]
-    # T_range = [1500]
-
-    FAR_range = np.linspace(0.0, 0.05, num=20)
-    # WAR_range = np.linspace(0.0, 1.0, num=5)
-    # P_range = np.linspace(1, 1e7, num=30)
-    P_range = np.logspace(0, 7, num=110)
-    T_range = np.linspace(100, 3500, num=100)
-    numFAR = len(FAR_range)
-    numP = len(P_range)
-    numT = len(T_range)
-
-    h = np.empty([numFAR,numP,numT])
-    S = np.empty([numFAR,numP,numT])
-    gamma = np.empty([numFAR,numP,numT])
-    Cp = np.empty([numFAR,numP,numT])
-    Cv = np.empty([numFAR,numP,numT])
-    rho = np.empty([numFAR,numP,numT])
-    R = np.empty([numFAR,numP,numT])
+# The lookup is linear, so the points are placed where the properties curve most.
+# FAR: the entropy of mixing curves sharply near zero, so the spacing starts small and grows.
+# P, T: entropy varies with the logarithm of both.
+FAR_range = 0.05 * np.linspace(0.0, 1.0, num=16)**1.5
+P_range = np.logspace(0, 7, num=183)  # Pa
+T_range = np.geomspace(100, 3500, num=150)  # degK
 
 
-    #############################################
-    # Pure Air  - Run this for FAR=0 cases
-    #############################################
+def solve_FAR(FAR):
+    """Return the CEA properties at one fuel-air ratio, with shape (field, P, T)."""
+    # Trace species held at their lower bounds stall the solver at many points and it warns each
+    # time. Those solutions are good, with residuals below 2e-4, so check the residual instead.
+    warnings.filterwarnings('ignore', category=om.SolverWarning)
 
     p = om.Problem()
-    p.model = TabThermoGenAir(thermo_data=janaf, thermo_method='CEA')
+    if FAR == 0:
+        p.model = TabThermoGenAir(thermo_data=janaf, thermo_method='CEA')
+    else:
+        p.model = TabThermoGenAirFuel(fuel_type='Jet-A(g)', thermo_data=wet_air, thermo_method='CEA')
 
     p.setup(check=False)
     p.set_solver_print(level=-1)
+    if FAR != 0:
+        p['FAR'] = FAR
 
+    data = np.empty((len(FIELD_UNITS), len(P_range), len(T_range)))
     for j, P in enumerate(P_range):
         p['P'] = P
         for k, T in enumerate(T_range):
             p['T'] = T
             p.run_model()
+            residual = p.model._residuals.get_norm()
+            if not residual < 1e-3:
+                raise RuntimeError(f'CEA did not converge at FAR={FAR}, P={P} Pa, T={T} degK '
+                                   f'(residual {residual:.1e})')
+            data[:, j, k] = [p.get_val(f'flow:{name}', units=units)[0]
+                             for name, units in FIELD_UNITS.items()]
 
-            print('FAR: %.3f, P: %.1f, T: %.1f' %(0.0,p['P'][0],p['T'][0]))
-            h[0,j,k] = p.get_val('flow:h', units='J/kg')[0]
-            S[0,j,k] = p.get_val('flow:S', units='J/kg/degK')[0]
-            gamma[0,j,k] = p.get_val('flow:gamma')[0]
-            Cp[0,j,k] = p.get_val('flow:Cp', units='J/kg/degK')[0]
-            Cv[0,j,k] = p.get_val('flow:Cv', units='J/kg/degK')[0]
-            rho[0,j,k] = p.get_val('flow:rho', units='kg/m**3')[0]
-            R[0,j,k] = p.get_val('flow:R', units='J/kg/degK')[0]
-
-
-    #############################################
-    # Vitiated Air  - Run this for FAR>0 cases
-    #############################################
-    p2 = om.Problem()
-    p2.model = TabThermoGenAirFuel(fuel_type='Jet-A(g)', thermo_data=wet_air, thermo_method='CEA')
-
-    p2.setup(check=False)
-    p2.set_solver_print(level=-1)
-
-    for i, FAR in enumerate(FAR_range):
-        if i==0:
-            pass
-        else:
-            p2['FAR'] = FAR
-            for j, P in enumerate(P_range):
-                p2['P'] = P
-                for k, T in enumerate(T_range):
-                    p2['T'] = T
-                    p2.run_model()
-
-                    print('FAR: %.3f, P: %.1f, T: %.1f' %(p2['FAR'][0],p2['P'][0],p2['T'][0]))
-                    h[i,j,k] = p2.get_val('flow:h', units='J/kg')[0]
-                    S[i,j,k] = p2.get_val('flow:S', units='J/kg/degK')[0]
-                    gamma[i,j,k] = p2.get_val('flow:gamma')[0]
-                    Cp[i,j,k] = p2.get_val('flow:Cp', units='J/kg/degK')[0]
-                    Cv[i,j,k] = p2.get_val('flow:Cv', units='J/kg/degK')[0]
-                    rho[i,j,k] = p2.get_val('flow:rho', units='kg/m**3')[0]
-                    R[i,j,k] = p2.get_val('flow:R', units='J/kg/degK')[0]
-
-    thermo_data_dict = {'T':T_range, 'P':P_range, 'FAR':FAR_range, 'h':h, 'S':S, 'gamma':gamma, 'Cp':Cp,
-                        'Cv':Cv, 'rho':rho, 'R':R}
+    print(f'FAR {FAR:.5f} done', flush=True)
+    return data
 
 
-    pickle.dump( thermo_data_dict, open('air_jetA.pkl', 'wb'))
+if __name__ == "__main__":
+
+    parser = argparse.ArgumentParser(description='Generate air_jetA.pkl from CEA solutions.')
+    parser.add_argument('--processes', type=int, default=1, help='number of worker processes')
+    args = parser.parse_args()
+
+    with multiprocessing.Pool(args.processes) as pool:
+        data = np.array(pool.map(solve_FAR, FAR_range, chunksize=1))
+
+    thermo_data_dict = {'T': T_range, 'P': P_range, 'FAR': FAR_range}
+    for i, name in enumerate(FIELD_UNITS):
+        thermo_data_dict[name] = data[:, i].copy()
+
+    with open('air_jetA.pkl', 'wb') as f:
+        pickle.dump(thermo_data_dict, f)
