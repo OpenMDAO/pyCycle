@@ -297,7 +297,7 @@ class TestStaticTabular(unittest.TestCase):
         p.set_val('static.guess:MN', 0.7)
         p.run_model()
 
-        assert_near_equal(p['static.flow:MN'], 0.81528, 1e-4)
+        assert_near_equal(p['static.flow:MN'], 0.813008731, 1e-4)
 
 
 

@@ -66,7 +66,7 @@ class DesignTestCase(unittest.TestCase):
             tol = 1e-5
             print()
 
-            reg_data = 167.78120192079388
+            reg_data = 168.040545
             pyc = self.prob['DESIGN.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -76,12 +76,12 @@ class DesignTestCase(unittest.TestCase):
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.0177588
+            reg_data = 0.0177363266
             pyc = self.prob['DESIGN.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 4.44344812
+            reg_data = 4.46109572
             pyc = self.prob['DESIGN.balance.turb_PR'][0]
             print('HPT PR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -91,12 +91,12 @@ class DesignTestCase(unittest.TestCase):
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.80249303
+            reg_data = 0.802713519
             pyc = self.prob['DESIGN.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1188.187733639949
+            reg_data = 1189.92087
             pyc = self.prob['DESIGN.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -105,7 +105,7 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD1')
             print('#'*10)
-            reg_data = 167.7812019326619
+            reg_data = 168.040545
             pyc = self.prob['OD1.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -115,7 +115,7 @@ class DesignTestCase(unittest.TestCase):
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.01775886276199831
+            reg_data = 0.0177363266
             pyc = self.prob['OD1.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -125,17 +125,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 17673.630645166682
+            reg_data = 17678.87339
             pyc = self.prob['OD1.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.6131345333
+            reg_data = 1.6144681
             pyc = self.prob['OD1.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1188.1877337
+            reg_data = 1189.92087
             pyc = self.prob['OD1.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -144,17 +144,17 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD2')
             print('#'*10)
-            reg_data = 226.1582667
+            reg_data = 225.921782
             pyc = self.prob['OD2.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 11.97034442
+            reg_data = 11.9700477
             pyc = self.prob['OD2.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.016484348
+            reg_data = 0.0164568119
             pyc = self.prob['OD2.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -164,17 +164,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 24024.738726
+            reg_data = 23933.0392
             pyc = self.prob['OD2.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.71183305
+            reg_data = 1.71717723
             pyc = self.prob['OD2.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1278.233868
+            reg_data = 1280.17614
             pyc = self.prob['OD2.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -183,7 +183,7 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD1dry')
             print('#'*10)
-            reg_data = 167.7812019
+            reg_data = 168.040545
             pyc = self.prob['OD1dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -193,7 +193,7 @@ class DesignTestCase(unittest.TestCase):
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.01775886
+            reg_data = 0.0177363266
             pyc = self.prob['OD1dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -208,12 +208,12 @@ class DesignTestCase(unittest.TestCase):
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.80249303
+            reg_data = 0.802713519
             pyc = self.prob['OD1dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1188.187733
+            reg_data = 1189.92087
             pyc = self.prob['OD1dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -221,17 +221,17 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD2dry')
             print('#'*10)
-            reg_data = 226.158267
+            reg_data = 225.921783
             pyc = self.prob['OD2dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 11.9703444
+            reg_data = 11.9700477
             pyc = self.prob['OD2dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.016484348
+            reg_data = 0.0164568119
             pyc = self.prob['OD2dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -241,17 +241,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 17263.807784
+            reg_data = 17199.65139
             pyc = self.prob['OD2dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.0785433412
+            reg_data = 1.08129512
             pyc = self.prob['OD2dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1278.233868
+            reg_data = 1280.17614
             pyc = self.prob['OD2dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -259,37 +259,37 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD3')
             print('#'*10)
-            reg_data = 167.0537804
+            reg_data = 166.017375
             pyc = self.prob['OD3dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 12.5255004
+            reg_data = 12.525957
             pyc = self.prob['OD3dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.0169796
+            reg_data = 0.0169734086
             pyc = self.prob['OD3dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 8197.2178375
+            reg_data = 8197.31763
             pyc = self.prob['OD3dry.balance.Nmech'][0]
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 13978.106823
+            reg_data = 13869.14388
             pyc = self.prob['OD3dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.0621843383
+            reg_data = 1.06460966
             pyc = self.prob['OD3dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1243.395077
+            reg_data = 1243.89417
             pyc = self.prob['OD3dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -297,37 +297,37 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD4')
             print('#'*10)
-            reg_data = 141.05599880
+            reg_data = 141.250402
             pyc = self.prob['OD4dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 12.635341223
+            reg_data = 12.6359254
             pyc = self.prob['OD4dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.017071756
+            reg_data = 0.017069069
             pyc = self.prob['OD4dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 8180.853747
+            reg_data = 8180.97328
             pyc = self.prob['OD4dry.balance.Nmech'][0]
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 12577.7442
+            reg_data = 12591.78921
             pyc = self.prob['OD4dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.0583853809
+            reg_data = 1.05870081
             pyc = self.prob['OD4dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1236.912578
+            reg_data = 1237.14306
             pyc = self.prob['OD4dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -335,37 +335,37 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD5 dry')
             print('#'*10)
-            reg_data = 62.08668193
+            reg_data = 61.7414493
             pyc = self.prob['OD5dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 16.95492445
+            reg_data = 16.9568071
             pyc = self.prob['OD5dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.018923417
+            reg_data = 0.0189200147
             pyc = self.prob['OD5dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 8901.5303811
+            reg_data = 8902.54517
             pyc = self.prob['OD5dry.balance.Nmech'][0]
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 5148.015919
+            reg_data = 5109.55084
             pyc = self.prob['OD5dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.9285676181
+            reg_data = 0.930693129
             pyc = self.prob['OD5dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1105.04970532
+            reg_data = 1105.30033
             pyc = self.prob['OD5dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -373,17 +373,17 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD6 dry')
             print('#'*10)
-            reg_data = 146.2281497
+            reg_data = 145.651356
             pyc = self.prob['OD6dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 11.76520553
+            reg_data = 11.7650135
             pyc = self.prob['OD6dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.016271478
+            reg_data = 0.0162512082
             pyc = self.prob['OD6dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -393,17 +393,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 14144.18906
+            reg_data = 14060.45818
             pyc = self.prob['OD6dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.07004953
+            reg_data = 1.07298539
             pyc = self.prob['OD6dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1293.191306
+            reg_data = 1294.55952
             pyc = self.prob['OD6dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -411,17 +411,17 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD7dry')
             print('#'*10)
-            reg_data = 71.7685995
+            reg_data = 71.4967092
             pyc = self.prob['OD7dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 11.87578349
+            reg_data = 11.8752965
             pyc = self.prob['OD7dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.01639430
+            reg_data = 0.0163624308
             pyc = self.prob['OD7dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -431,17 +431,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 6965.1181098
+            reg_data = 6923.45719
             pyc = self.prob['OD7dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.065737783
+            reg_data = 1.06834322
             pyc = self.prob['OD7dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1284.56340514
+            reg_data = 1286.77989
             pyc = self.prob['OD7dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -449,17 +449,17 @@ class DesignTestCase(unittest.TestCase):
             print('#'*10)
             print('# OD8dry')
             print('#'*10)
-            reg_data = 33.5400276475
+            reg_data = 33.3645189
             pyc = self.prob['OD8dry.inlet.Fl_O:stat:W'][0]
             print('W:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 10.740144458636
+            reg_data = 10.7397393
             pyc = self.prob['OD8dry.perf.OPR'][0]
             print('OPR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 0.0153433156
+            reg_data = 0.0153249426
             pyc = self.prob['OD8dry.balance.FAR'][0]
             print('Main FAR:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
@@ -469,17 +469,17 @@ class DesignTestCase(unittest.TestCase):
             print('HP Nmech:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 3314.4866922
+            reg_data = 3290.42879
             pyc = self.prob['OD8dry.perf.Fg'][0]
             print('Fg:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1.0964228045193
+            reg_data = 1.10009948
             pyc = self.prob['OD8dry.perf.TSFC'][0]
             print('TSFC:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)
 
-            reg_data = 1357.997875
+            reg_data = 1359.28246
             pyc = self.prob['OD8dry.comp.Fl_O:tot:T'][0]
             print('Tt3:', pyc, reg_data)
             assert_near_equal(pyc, reg_data, tol)

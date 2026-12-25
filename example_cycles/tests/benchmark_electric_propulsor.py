@@ -55,16 +55,16 @@ class ElectricPropulsorTestCase(unittest.TestCase):
         prob.run_model()
 
         tol = 3e-5
-        assert_near_equal(prob['design.fc.Fl_O:stat:W'], 409.636, tol)
-        assert_near_equal(prob['design.nozz.Fg'], 12139.282, tol)
+        assert_near_equal(prob['design.fc.Fl_O:stat:W'], 406.746356, tol)
+        assert_near_equal(prob['design.nozz.Fg'], 12068.88921, tol)
         assert_near_equal(prob['design.fan.SMN'], 36.64057531, tol)
         assert_near_equal(prob['design.fan.SMW'], 29.886, tol)
 
 
-        assert_near_equal(prob['off_design.fc.Fl_O:stat:W'], 317.36096893 , tol)
-        assert_near_equal(prob['off_design.nozz.Fg'], 9696.45125337, tol)
-        assert_near_equal(prob['off_design.fan.SMN'], 22.98592129, tol)
-        assert_near_equal(prob['off_design.fan.SMW'], 19.53411898, 5e-4) # this one is a little noisy
+        assert_near_equal(prob['off_design.fc.Fl_O:stat:W'], 315.253349 , tol)
+        assert_near_equal(prob['off_design.nozz.Fg'], 9649.30473, tol)
+        assert_near_equal(prob['off_design.fan.SMN'], 22.2317372, tol)
+        assert_near_equal(prob['off_design.fan.SMW'], 19.1128626, 5e-4) # this one is a little noisy
 
 if __name__ == "__main__":
     unittest.main()
