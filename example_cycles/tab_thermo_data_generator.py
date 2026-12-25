@@ -101,7 +101,8 @@ T_range = np.geomspace(100, 3500, num=150)  # degK
 
 def solve_FAR(FAR):
     """Return the CEA properties at one fuel-air ratio, with shape (field, P, T)."""
-    # Trace species sit at their lower bounds in cold gas, which warns at many points
+    # Trace species held at their lower bounds stall the solver at many points and it warns each
+    # time. Those solutions are good, with residuals below 2e-4, so check the residual instead.
     warnings.filterwarnings('ignore', category=om.SolverWarning)
 
     p = om.Problem()
@@ -121,6 +122,10 @@ def solve_FAR(FAR):
         for k, T in enumerate(T_range):
             p['T'] = T
             p.run_model()
+            residual = p.model._residuals.get_norm()
+            if not residual < 1e-3:
+                raise RuntimeError(f'CEA did not converge at FAR={FAR}, P={P} Pa, T={T} degK '
+                                   f'(residual {residual:.1e})')
             data[:, j, k] = [p.get_val(f'flow:{name}', units=units)[0]
                              for name, units in FIELD_UNITS.items()]
 
