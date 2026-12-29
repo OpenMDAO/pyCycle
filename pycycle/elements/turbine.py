@@ -26,10 +26,18 @@ class CorrectedInputsCalc(om.ExplicitComponent):
         self.add_input('W_in', val=30.0, units='lbm/s', desc='mass flow')
         self.add_input('Nmech', val=1000.0, units='rpm', desc='shaft speed')
 
-        self.add_output('Wp', val=30.0, units='lbm/s',
-                        desc='corrected mass flow')
-        self.add_output('Np', val=100., units='rpm',
-                        desc='corrected shaft speed')
+        # Wp and Np are the turbine flow and speed parameters, not the
+        # compressor's corrected flow and speed: Tt and Pt are not divided by
+        # the standard day reference conditions. They are therefore not a mass
+        # flow and a shaft speed, and they are left unitless because OpenMDAO
+        # units cannot express a square root. Declaring them lbm/s and rpm let
+        # a connection or a get_val convert them silently and wrongly.
+        self.add_output('Wp', val=30.0,
+                        desc='flow parameter, W*sqrt(Tt)/Pt, in '
+                             'lbm*sqrt(degR)/(s*psi)')
+        self.add_output('Np', val=100.,
+                        desc='speed parameter, Nmech/sqrt(Tt), in '
+                             'rpm/sqrt(degR)')
 
         self.declare_partials('Wp', ['Tt', 'Pt', 'W_in'])
         self.declare_partials('Np', ['Nmech', 'Tt'])
