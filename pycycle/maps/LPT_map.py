@@ -52,8 +52,8 @@ LPTMap.WpMap= np.array([[[35.883, 35.897, 35.897, 35.897, 35.897, 35.897, 35.897
 LPTMap.Npts = LPTMap.NpMap.size
 
 LPTMap.units = {}
-LPTMap.units['NpMap'] = 'rpm'
-LPTMap.units['WpMap'] = 'lbm/s'
+LPTMap.units['NpMap'] = None
+LPTMap.units['WpMap'] = None
 
 # format for new regular grid interpolator:
 
@@ -63,11 +63,11 @@ LPTMap.output_data = []
 LPTMap.param_data.append({'name': 'alphaMap', 'values': LPTMap.alphaMap,
                           'default': 1.0, 'units': None})
 LPTMap.param_data.append({'name': 'NpMap', 'values': LPTMap.NpMap,
-                          'default': 100.0, 'units': 'rpm'})
+                          'default': 100.0, 'units': None})
 LPTMap.param_data.append({'name': 'PRmap', 'values': LPTMap.PRmap,
                           'default': 6.0, 'units': None})
 
 LPTMap.output_data.append({'name': 'WpMap', 'values': LPTMap.WpMap,
-                           'default': np.mean(LPTMap.WpMap), 'units': 'lbm/s'})
+                           'default': np.mean(LPTMap.WpMap), 'units': None})
 LPTMap.output_data.append({'name': 'effMap', 'values': LPTMap.effMap,
                            'default': np.mean(LPTMap.effMap), 'units': None})
