@@ -46,8 +46,8 @@ HPT1269.WpMap= np.array([[[30.446, 30.533, 30.568, 30.572, 30.572, 30.572, 30.57
 HPT1269.Npts = HPT1269.NpMap.size
 
 HPT1269.units = {}
-HPT1269.units['NpMap'] = 'rpm'
-HPT1269.units['WpMap'] = 'lbm/s'
+HPT1269.units['NpMap'] = None
+HPT1269.units['WpMap'] = None
 
 # format for new regular grid interpolator:
 
@@ -57,11 +57,11 @@ HPT1269.output_data = []
 HPT1269.param_data.append({'name': 'alphaMap', 'values': HPT1269.alphaMap,
                           'default': 1.0, 'units': None})
 HPT1269.param_data.append({'name': 'NpMap', 'values': HPT1269.NpMap,
-                          'default': 100.0, 'units': 'rpm'})
+                          'default': 100.0, 'units': None})
 HPT1269.param_data.append({'name': 'PRmap', 'values': HPT1269.PRmap,
                           'default': 6.0, 'units': None})
 
 HPT1269.output_data.append({'name': 'WpMap', 'values': HPT1269.WpMap,
-                           'default': np.mean(HPT1269.WpMap), 'units': 'lbm/s'})
+                           'default': np.mean(HPT1269.WpMap), 'units': None})
 HPT1269.output_data.append({'name': 'effMap', 'values': HPT1269.effMap,
                            'default': np.mean(HPT1269.effMap), 'units': None})
