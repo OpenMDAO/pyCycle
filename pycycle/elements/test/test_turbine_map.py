@@ -81,8 +81,8 @@ class TurbineMapTestCase(unittest.TestCase):
 
         self.prob.model.set_input_defaults('PR', 5.0)
         self.prob.model.set_input_defaults('alphaMap', 1.0)
-        self.prob.model.set_input_defaults('Wp', 322.60579101811692, units='lbm/s')
-        self.prob.model.set_input_defaults('Np', 172.11870165984794, units='rpm')
+        self.prob.model.set_input_defaults('Wp', 322.60579101811692)
+        self.prob.model.set_input_defaults('Np', 172.11870165984794)
 
         self.prob.setup(check=False)
 
@@ -165,8 +165,8 @@ class TurbineMapODTestCase(unittest.TestCase):
         self.prob.model.set_input_defaults('s_eff', 0.9950409659)
         self.prob.model.set_input_defaults('s_Np', 1.721074624)
         self.prob.model.set_input_defaults('s_PR', 0.147473296)
-        self.prob.model.set_input_defaults('Wp', 322.60579101811692, units='lbm/s')
-        self.prob.model.set_input_defaults('Np', 172.11870165984794, units='rpm')
+        self.prob.model.set_input_defaults('Wp', 322.60579101811692)
+        self.prob.model.set_input_defaults('Np', 172.11870165984794)
         self.prob.model.set_input_defaults('alphaMap', 1.0)
 
         self.prob.setup(check=False)
