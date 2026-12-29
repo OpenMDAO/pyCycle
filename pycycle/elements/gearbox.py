@@ -48,10 +48,10 @@ class Gearbox(om.ImplicitComponent):
 
         if design:
             outputs['gear_ratio'] = inputs['N_out'] / inputs['N_in']
-            outputs['trq_in'] = -inputs['trq_base']*inputs['eff']*inputs['N_out'] / inputs['N_in']
+            outputs['trq_in'] = -inputs['trq_base']*inputs['N_out'] / (inputs['N_in']*inputs['eff'])
             outputs['trq_out'] = inputs['trq_base']
         else:
-            outputs['trq_in'] = -outputs['trq_base']*inputs['eff']*inputs['gear_ratio']
+            outputs['trq_in'] = -outputs['trq_base']*inputs['gear_ratio'] / inputs['eff']
             outputs['trq_out'] = outputs['trq_base']
 
     def apply_nonlinear(self, inputs, outputs, resids):
@@ -60,12 +60,12 @@ class Gearbox(om.ImplicitComponent):
 
         if design:
             resids['gear_ratio'] = inputs['N_out'] / inputs['N_in'] - outputs['gear_ratio']
-            resids['trq_in'] = -inputs['trq_base']*inputs['eff']*inputs['N_out'] / inputs['N_in'] - outputs['trq_in']
+            resids['trq_in'] = -inputs['trq_base']*inputs['N_out'] / (inputs['N_in']*inputs['eff']) - outputs['trq_in']
             resids['trq_out'] = inputs['trq_base'] - outputs['trq_out']
 
         else:
             resids['trq_base'] = inputs['N_out'] - inputs['N_in'] * inputs['gear_ratio']
-            resids['trq_in'] = -outputs['trq_base']*inputs['eff']*inputs['gear_ratio'] - outputs['trq_in']
+            resids['trq_in'] = -outputs['trq_base']*inputs['gear_ratio'] / inputs['eff'] - outputs['trq_in']
             resids['trq_out'] = outputs['trq_base'] - outputs['trq_out']
 
     def linearize(self, inputs, outputs, J):
@@ -76,18 +76,18 @@ class Gearbox(om.ImplicitComponent):
             J['gear_ratio','N_in'] = -inputs['N_out']/inputs['N_in']**2
             J['gear_ratio','N_out'] = 1.0/inputs['N_in']
 
-            J['trq_in','trq_base'] = -inputs['eff'] * inputs['N_out'] / inputs['N_in']
-            J['trq_in','eff'] = -inputs['trq_base'] * inputs['N_out'] / inputs['N_in']
-            J['trq_in','N_in'] = inputs['trq_base'] * inputs['eff'] * inputs['N_out'] / inputs['N_in']**2
-            J['trq_in','N_out'] = -inputs['trq_base'] * inputs['eff'] / inputs['N_in']
+            J['trq_in','trq_base'] = -inputs['N_out'] / (inputs['N_in'] * inputs['eff'])
+            J['trq_in','eff'] = inputs['trq_base'] * inputs['N_out'] / (inputs['N_in'] * inputs['eff']**2)
+            J['trq_in','N_in'] = inputs['trq_base'] * inputs['N_out'] / (inputs['N_in']**2 * inputs['eff'])
+            J['trq_in','N_out'] = -inputs['trq_base'] / (inputs['N_in'] * inputs['eff'])
 
         else:
             J['trq_base','N_in'] = -inputs['gear_ratio']
             J['trq_base','gear_ratio'] = -inputs['N_in']
 
-            J['trq_in','trq_base'] = -inputs['eff']*inputs['gear_ratio']
-            J['trq_in','eff'] = -outputs['trq_base']*inputs['gear_ratio']
-            J['trq_in','gear_ratio'] = -outputs['trq_base']*inputs['eff']
+            J['trq_in','trq_base'] = -inputs['gear_ratio'] / inputs['eff']
+            J['trq_in','eff'] = outputs['trq_base']*inputs['gear_ratio'] / inputs['eff']**2
+            J['trq_in','gear_ratio'] = -outputs['trq_base'] / inputs['eff']
 
 
 if __name__ == "__main__":
