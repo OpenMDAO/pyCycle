@@ -47,8 +47,8 @@ HPTMap.WpMap = np.array([[[10.144, 10.144, 10.144, 10.144, 10.144, 10.144, 10.14
 HPTMap.Npts = HPTMap.NpMap.size
 
 HPTMap.units = {}
-HPTMap.units['NpMap'] = 'rpm'
-HPTMap.units['WpMap'] = 'lbm/s'
+HPTMap.units['NpMap'] = None
+HPTMap.units['WpMap'] = None
 
 # format for new regular grid interpolator:
 
@@ -58,11 +58,11 @@ HPTMap.output_data = []
 HPTMap.param_data.append({'name': 'alphaMap', 'values': HPTMap.alphaMap,
                           'default': 1, 'units': None})
 HPTMap.param_data.append({'name': 'NpMap', 'values': HPTMap.NpMap,
-                          'default': 100.0, 'units': 'rpm'})
+                          'default': 100.0, 'units': None})
 HPTMap.param_data.append({'name': 'PRmap', 'values': HPTMap.PRmap,
                           'default': 6.0, 'units': None})
 
 HPTMap.output_data.append({'name': 'WpMap', 'values': HPTMap.WpMap,
-                           'default': np.mean(HPTMap.WpMap), 'units': 'lbm/s'})
+                           'default': np.mean(HPTMap.WpMap), 'units': None})
 HPTMap.output_data.append({'name': 'effMap', 'values': HPTMap.effMap,
                            'default': np.mean(HPTMap.effMap), 'units': None})
