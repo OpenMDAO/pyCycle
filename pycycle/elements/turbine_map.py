@@ -9,17 +9,17 @@ class MapScalars(om.ExplicitComponent):
     def setup(self):
         self.add_input('eff', val=2.0,
                        desc='Design adiabatic efficiency')
-        self.add_input('Np', val=2.0, units='rpm',
+        self.add_input('Np', val=2.0,
                        desc='Computed design referred shaft speed')
         self.add_input('PR', val=2.0, desc='Design pressure ratio')
-        self.add_input('Wp', val=2.0, units='lbm/s',
+        self.add_input('Wp', val=2.0,
                        desc='Computed design referred mass flow rate')
         self.add_input('effMap', val=2.0,
                        desc='Design adiabatic efficiency of map')
-        self.add_input('NpMap', val=1.0, units='rpm',
+        self.add_input('NpMap', val=1.0,
                        desc='Design referred shaft speed of map')
         self.add_input('PRmap', val=1.0, desc='Design pressure ratio of map')
-        self.add_input('WpMap', val=2.0, units='lbm/s',
+        self.add_input('WpMap', val=2.0,
                        desc='Design referred mass flow rate of map')
 
         self.add_output('s_eff', shape=1,
@@ -57,10 +57,10 @@ class ScaledMapValues(om.ExplicitComponent):
 
     def setup(self):
         self.add_input('effMap', val=1.0, desc='Efficiency from unscaled map')
-        self.add_input('NpMap', val=1.0, units='rpm',
+        self.add_input('NpMap', val=1.0,
                        desc='Referred shaft speed from unscaled map')
         self.add_input('PRmap', val=1.0, desc='Pressure ratio from unscaled map')
-        self.add_input('WpMap', val=1.0, units='lbm/s',
+        self.add_input('WpMap', val=1.0,
                        desc='Referred mass flow rate from unscaled map')
         self.add_input('s_eff', val=1.0,
                        desc='Scalar for adiabatic efficiency')
@@ -71,9 +71,9 @@ class ScaledMapValues(om.ExplicitComponent):
                        desc='Scalar for referred mass flow rate')
 
         self.add_output('eff', shape=1, desc='Adiabatic efficiency')
-        self.add_output('Np', shape=1, units='rpm', desc='Referred shaft speed')
+        self.add_output('Np', shape=1, desc='Referred shaft speed')
         self.add_output('PR', shape=1, desc='Pressure ratio')
-        self.add_output('Wp', shape=1, units='lbm/s', desc='Referred mass flow rate')
+        self.add_output('Wp', shape=1, desc='Referred mass flow rate')
 
         self.declare_partials('eff', ['effMap', 's_eff'])
         self.declare_partials('Np', ['NpMap', 's_Np'])
@@ -127,7 +127,7 @@ class TurbineMap(om.Group):
 
         if design:
             # In design mode, operating point specified by default values for RlineMap, NcMap and alphaMap
-            self.set_input_defaults('NpMap', val=map_data.defaults['NpMap'], units='rpm')
+            self.set_input_defaults('NpMap', val=map_data.defaults['NpMap'], units=None)
             self.set_input_defaults('PRmap', val=map_data.defaults['PRmap'], units=None)
 
             # Evaluate map using design point values
@@ -151,9 +151,9 @@ class TurbineMap(om.Group):
 
             # Use balance component to vary NpMap and PRmap to match incoming corrected flow and speed
             map_bal = om.BalanceComp()
-            map_bal.add_balance('NpMap', val=map_data.defaults['NpMap'], units='rpm', eq_units='rpm', lower=.1, upper=200.)
+            map_bal.add_balance('NpMap', val=map_data.defaults['NpMap'], units=None, eq_units=None, lower=.1, upper=200.)
             map_bal.add_balance('PRmap', val=map_data.defaults['PRmap'], units=None,
-                                eq_units='lbm/s', lower=1.01)
+                                eq_units=None, lower=1.01)
             self.add_subsystem(name='map_bal', subsys=map_bal,
                                 promotes_inputs=[('lhs:NpMap','Np'),('lhs:PRmap','Wp')],
                                 promotes_outputs=['NpMap', 'PRmap'])
