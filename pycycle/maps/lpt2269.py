@@ -52,8 +52,8 @@ LPT2269.WpMap = np.array([[[153.812, 153.812, 153.812, 153.812, 153.812, 153.812
 #LPT2269.Np_data, LPT2269.alpha_data, LPT2269.PR_data = np.meshgrid(LPT2269.Nc_vals, LPT2269.alpha_vals, LPT2269.PR_vals, sparse=False)
 LPT2269.Npts = LPT2269.NpMap.size
 LPT2269.units = {}
-LPT2269.units['NpMap'] = 'rpm'
-LPT2269.units['WpMap'] = 'lbm/s'
+LPT2269.units['NpMap'] = None
+LPT2269.units['WpMap'] = None
 
 # format for new regular grid interpolator:
 
@@ -63,11 +63,11 @@ LPT2269.output_data = []
 LPT2269.param_data.append({'name': 'alphaMap', 'values': LPT2269.alphaMap,
                           'default': 1.0, 'units': None})
 LPT2269.param_data.append({'name': 'NpMap', 'values': LPT2269.NpMap,
-                          'default': 100.0, 'units': 'rpm'})
+                          'default': 100.0, 'units': None})
 LPT2269.param_data.append({'name': 'PRmap', 'values': LPT2269.PRmap,
                           'default': 6.0, 'units': None})
 
 LPT2269.output_data.append({'name': 'WpMap', 'values': LPT2269.WpMap,
-                           'default': np.mean(LPT2269.WpMap), 'units': 'lbm/s'})
+                           'default': np.mean(LPT2269.WpMap), 'units': None})
 LPT2269.output_data.append({'name': 'effMap', 'values': LPT2269.effMap,
                            'default': np.mean(LPT2269.effMap), 'units': None})
